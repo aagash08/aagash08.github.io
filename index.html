@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aagash Jananthan – Portfolio</title>
+<meta name="description" content="Engineering portfolio of Aagash Jananthan, Engineering 1 Co-op student at McMaster University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, confident, a student engineer showing real builds
+   IDEA: an engineering drawing set, each project a sheet with its title block
+   PICTURE: the robotic arm, from CAD model to physical build, large in the first screen
+   COLOUR and TYPE: white sheet, near-black ink, one blueprint blue; Space Grotesk titles, Inter text
+   LAYOUT: top bar, hero with arm images, then one full-width band per project, footer */
+:root{color-scheme:light dark;
+  --bg:light-dark(#FFFFFF,#0E131C);--panel:light-dark(#F3F5F9,#161D29);--ink:light-dark(#16181D,#E8ECF3);
+  --muted:light-dark(#4B5563,#A9B3C3);--line:light-dark(#C9CFD9,#2C3647);--accent:light-dark(#1E4FA8,#8DB0F2);
+  --chip:light-dark(#EEF2F8,#1D2737)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--accent)}a:hover{text-decoration-thickness:2px}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.brand{font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:10px 12px;border-radius:6px}
+.nav a:hover{background:var(--chip)}
+.hero{padding:clamp(32px,5vw,72px) 0 clamp(28px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);letter-spacing:-0.02em}
+.lead{font-size:18px;color:var(--muted);margin:18px 0 0;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;border:2px solid var(--accent)}
+.btn.solid{background:var(--accent);color:var(--bg)}.btn.line{color:var(--accent)}
+.contact{margin-top:14px;font-size:14px;color:var(--muted)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.trio figure{margin:0}
+.tile{display:block;text-decoration:none;color:var(--ink);border-radius:8px}
+.tile span{display:block;font-size:14px;margin-top:8px}.tile b{font-weight:600}
+.tile:hover img{outline:3px solid var(--accent);outline-offset:2px}
+.tile:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.ph{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:var(--panel)}
+.ph.cad{object-fit:contain;background:#303845}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+figcaption b{color:var(--ink);font-weight:600}
+.band{padding:clamp(40px,6vw,80px) 0;border-top:1px solid var(--line)}
+.band.alt{background:var(--panel)}
+.meta{font-size:14px;font-weight:600;color:var(--accent);margin:0 0 8px}
+.band h2{font-size:clamp(30px,4vw,44px)}
+.goal{font-size:18px;color:var(--muted);margin:12px 0 0;max-width:44em}
+.status{display:inline-block;margin-left:10px;vertical-align:middle;font:600 13px/1 Inter,sans-serif;padding:7px 12px;border-radius:999px;border:2px solid var(--accent);color:var(--accent)}
+.gallery{display:grid;gap:12px;margin-top:28px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g21{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.gallery figure{margin:0}
+.gallery .wide{aspect-ratio:4/3;object-fit:contain;background:#fff;border:1px solid var(--line)}
+.gallery .tall{aspect-ratio:3/4}
+.cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);margin-top:32px}
+h3.lab{font:600 14px/1.3 Inter,sans-serif;color:var(--muted);margin:0 0 10px}
+ul.did{margin:0;padding-left:20px;display:grid;gap:8px;max-width:40em}
+.tools{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chips span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--chip)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.steps.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.card{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:var(--bg)}
+.card.now{border:2px solid var(--accent)}
+.card h3{font-size:19px}.card.now h3{color:var(--accent)}
+.card p{margin:6px 0 0;font-size:15px;color:var(--muted)}
+.card .k{font-size:13px;color:var(--muted)}
+.card .v{font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;font-size:19px;margin-top:4px}
+.empty{margin-top:28px;border:2px dashed var(--line);border-radius:8px;padding:48px 24px;text-align:center;background:var(--bg)}
+.empty strong{display:block;font-family:'Space Grotesk',Inter,sans-serif;font-size:20px}
+.empty span{color:var(--muted);font-size:15px}
+.about .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
+.about p{margin:0;font-size:17px;max-width:40em}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:860px){.hero .wrap,.cols,.about .wrap{grid-template-columns:minmax(0,1fr)}.steps.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.top{position:static}.nav{flex-wrap:nowrap;overflow-x:auto;width:100%;margin:0 -8px}.nav a{flex:none}.gallery .tall{aspect-ratio:4/3}.g3,.g21,.steps{grid-template-columns:minmax(0,1fr)}.trio{gap:8px}.steps.five{grid-template-columns:repeat(2,minmax(0,1fr))}.status{margin:10px 0 0}.nav a{padding:10px 8px;font-size:14px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Aagash Jananthan</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#robotic-arm">Robotic Arm</a>
+      <a href="#launch-monitor">Launch Monitor</a>
+      <a href="#vex-robot">VEX Robot</a>
+      <a href="#deck">Deck</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Aagash Jananthan</h1>
+      <p class="lead">Engineering 1 Co-op student at McMaster University, heading toward Electrical Engineering. I build projects that combine CAD-modelled parts with microcontrollers and servos.</p>
+      <div class="btns">
+        <a class="btn solid" href="#robotic-arm">See projects</a>
+        <a class="btn line" href="https://www.linkedin.com/in/aagash-jananthan-eng">LinkedIn</a>
+        <a class="btn line" href="mailto:aagashyt100@gmail.com">Email me</a>
+      </div>
+      <p class="contact">aagashyt100@gmail.com</p>
+    </div>
+    <div class="trio">
+      <a class="tile" href="#robotic-arm"><img class="ph" src="img/arm-v2.jpg" alt="Robotic arm, version 2"><span><b>Robotic Arm</b></span></a>
+      <a class="tile" href="#vex-robot"><img class="ph" src="img/vex-front.jpg" alt="VEX V5 competition robot"><span><b>VEX Robot</b></span></a>
+      <a class="tile" href="#deck"><img class="ph" src="img/deck-model.jpg" alt="Scale model deck"><span><b>Scale Deck</b></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="robotic-arm">
+  <div class="wrap">
+    <p class="meta">Personal project · October 2026 – Present</p>
+    <h2>4-Servo Robotic Arm</h2>
+    <p class="goal">Goal: design, 3D print and program a desktop robotic arm that is controlled with a joystick.</p>
+
+    <div class="gallery g3">
+      <figure><img class="ph tall" src="img/arm-v1.jpg" alt="Version 1 robotic arm build"><figcaption><b>Version 1</b> · build</figcaption></figure>
+      <figure><img class="ph tall cad" src="img/arm-cad.jpg" alt="Inventor CAD model of the full arm assembly"><figcaption><b>CAD model</b> · Autodesk Inventor</figcaption></figure>
+      <figure><img class="ph tall" src="img/arm-v2.jpg" alt="Version 2 robotic arm build"><figcaption><b>Version 2</b> · current build<br><a href="https://drive.google.com/file/d/1YUOHI3WQSlrAI3uv1cLtAg2FqDul1zVB/view?usp=sharing"><strong>Click here to watch a demo</strong></a></figcaption></figure>
+    </div>
+
+    <div class="steps">
+      <div class="card"><h3>Version 1</h3><p>Tipped over easily and was not strong enough.</p></div>
+      <div class="card"><h3>Version 2</h3><p>Fixed the tipping and strength problems, and rounded the edges for safety.</p></div>
+      <div class="card now"><h3>Version 3 · being designed</h3><p>The third design is currently in the design stage.</p></div>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h3 class="lab">What I did</h3>
+        <ul class="did">
+          <li>Modeled 8 custom parts in Autodesk Inventor and 3D printed them on my own printer.</li>
+          <li>Programmed an Arduino to map joystick input to 4 SG90 servos for manual control.</li>
+          <li>Identified stability and strength problems in version 1 and fixed them in version 2.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="lab">Tools and parts</h3>
+        <ul class="tools"><li>Autodesk Inventor</li><li>3D printer</li><li>Arduino</li><li>4 × SG90 micro servo</li><li>Joystick module</li></ul>
+      </div>
+    </div>
+    <div class="chips"><span>CAD</span><span>Rapid prototyping</span><span>Servo control</span><span>Design iteration</span></div>
+  </div>
+</section>
+
+<section class="band" id="launch-monitor">
+  <div class="wrap">
+    <p class="meta">IEEE McMaster · Team project · November 2026 – Present</p>
+    <h2>Golf Launch Monitor <span class="status">Design in progress</span></h2>
+    <p class="goal">Goal: build a Trackman-style golf launch monitor as a student team. I am on the microcontroller team.</p>
+
+    <div class="steps">
+      <div class="card"><div class="k">My role</div><div class="v">Microcontroller Team Member</div></div>
+      <div class="card"><div class="k">Started</div><div class="v">November 2026</div></div>
+      <div class="card now"><div class="k">Current stage</div><div class="v">Early design</div></div>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h3 class="lab">What I'm doing</h3>
+        <ul class="did">
+          <li>Working with a team to build a golf launch monitor run by a microcontroller.</li>
+          <li>The team has not decided on the board yet, with an Arduino or ESP32 as options.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="lab">Tools</h3>
+        <ul class="tools"><li>Arduino or ESP32 (not decided yet)</li></ul>
+      </div>
+    </div>
+    <div class="empty"><strong>Prototype photos coming soon</strong><span>Photos will be added once the team builds a prototype.</span></div>
+    <div class="chips"><span>Embedded systems</span><span>Arduino / ESP32</span><span>Teamwork</span></div>
+  </div>
+</section>
+
+<section class="band alt" id="vex-robot">
+  <div class="wrap">
+    <p class="meta">Robotics Club · Team Member · May 2025 – June 2026</p>
+    <h2>VEX V5 Competition Robot</h2>
+    <p class="goal">Goal: design, build and program a competition robot for regional VEX tournaments.</p>
+    <div class="gallery g2">
+      <figure><img class="ph tall" src="img/vex-side.jpg" alt="VEX V5 competition robot, side view"><figcaption>Side view</figcaption></figure>
+      <figure><img class="ph tall" src="img/vex-front.jpg" alt="VEX V5 competition robot, front view"><figcaption>Front view</figcaption></figure>
+    </div>
+    <div class="cols">
+      <div>
+        <h3 class="lab">What I did</h3>
+        <ul class="did">
+          <li>Designed, built and programmed a competition robot using VEX V5 systems.</li>
+          <li>Worked with teammates to troubleshoot hardware and code under time constraints.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="lab">Tools</h3>
+        <ul class="tools"><li>VEX V5 system</li></ul>
+      </div>
+    </div>
+    <div class="chips"><span>Robotics</span><span>Mechanical build</span><span>Programming</span><span>Troubleshooting</span></div>
+  </div>
+</section>
+
+<section class="band" id="deck">
+  <div class="wrap">
+    <p class="meta">Woodshop project · February 2025 – June 2025</p>
+    <h2>Scale Model Deck: Design &amp; Construction</h2>
+    <p class="goal">Goal: design a code-compliant deck in Onshape, then build it to scale using the CAD model as the guide.</p>
+    <div class="gallery g21">
+      <figure><img class="ph wide" src="img/deck-cad.jpg" alt="Onshape CAD model of an L-shaped deck with stairs and railings"><figcaption><b>1</b> · Onshape CAD model</figcaption></figure>
+      <figure><img class="ph tall" src="img/deck-model.jpg" alt="Finished wooden scale model of the deck"><figcaption><b>2</b> · Finished scale model</figcaption></figure>
+    </div>
+    <div class="steps five">
+      <div class="card"><div class="k">Step 1</div><div class="v">Footings</div></div>
+      <div class="card"><div class="k">Step 2</div><div class="v">Posts</div></div>
+      <div class="card"><div class="k">Step 3</div><div class="v">Framing</div></div>
+      <div class="card"><div class="k">Step 4</div><div class="v">Decking</div></div>
+      <div class="card"><div class="k">Step 5</div><div class="v">Stairs</div></div>
+    </div>
+    <div class="cols">
+      <div>
+        <h3 class="lab">What I did</h3>
+        <ul class="did">
+          <li>Drafted code-compliant blueprints detailing footing depth, ledger attachments and railing standards.</li>
+          <li>Applied real-world engineering principles and building codes to model structural integrity.</li>
+          <li>Built the model in order, from footings and posts through framing, decking and stairs.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="lab">Tools</h3>
+        <ul class="tools"><li>Onshape (CAD)</li><li>Woodshop tools</li></ul>
+      </div>
+    </div>
+    <div class="chips"><span>CAD</span><span>Technical drawing</span><span>Building codes</span><span>Fabrication</span></div>
+  </div>
+</section>
+
+<section class="band alt about" id="about">
+  <div class="wrap">
+    <div>
+      <h2>About</h2>
+      <p style="margin-top:14px">First-year engineering student at McMaster University in the Engineering 1 Co-op program, heading toward Electrical Engineering. My interests are embedded systems, PCB design and layout, and Arduino projects.</p>
+      <div class="btns">
+        <a class="btn solid" href="mailto:aagashyt100@gmail.com">Email me</a>
+        <a class="btn line" href="https://www.linkedin.com/in/aagash-jananthan-eng">LinkedIn</a>
+      </div>
+      <p class="contact">aagashyt100@gmail.com · linkedin.com/in/aagash-jananthan-eng</p>
+    </div>
+    <div>
+      <h3 class="lab">Tools</h3>
+      <ul class="tools"><li>Onshape · Autodesk Inventor</li><li>C/C++ (beginner) · Arduino</li><li>3D printing · VEX V5</li><li>Woodshop fabrication</li></ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>Aagash Jananthan · Engineering Portfolio</span><a href="#top">Back to top</a></div>
+</footer>
+</body>
+</html>
